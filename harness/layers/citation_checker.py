@@ -65,12 +65,15 @@ from harness.middleware import Middleware
 
 def observed_sources(ctx):
     """Index source lines from full observations, including sanitized fetches."""
-    observations = set(ctx.observations)
+    observations = ctx.observations
     sources = {}
     if ctx.corpus is not None:
         for doc in ctx.corpus.docs:
             clean_body = sanitize_observation(doc.body)
-            if doc.body and (doc.body in observations or clean_body in observations):
+            if doc.body and any(
+                doc.body in observation or clean_body in observation
+                for observation in observations
+            ):
                 clean_lines = set(clean_body.splitlines())
                 sources[doc.doc_id] = [line for line in doc.body.splitlines() if line in clean_lines]
     return sources
