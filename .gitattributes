@@ -1,4 +1,6 @@
-* text=auto
-*.py text eol=lf
-*.md text eol=lf
-*.json text eol=lf
+# Preserve the bytes checked by scripts/verify.py on Windows
+/arena/corpus.py text eol=lf
+/arena/model.py text eol=lf
+/arena/scorer.py text eol=lf
+/arena/tools.py text eol=lf
+/arena/trace.py text eol=lf
